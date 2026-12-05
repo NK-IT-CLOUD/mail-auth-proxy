@@ -21,6 +21,9 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - SMTP submission listeners: the refused ALPN IDs follow the IANA registry as of
   2026-12-04, which adds `ambesasql`; a client that offers it now gets
   `no_application_protocol` like for the other registered IDs.
+- jsonwebtoken 12 (was 11): the library now also refuses `iss`, `sub` and `aud` claims of
+  the wrong JSON type and unknown critical header parameters; the proxy already refused
+  such an `aud`, `iss` or `crit` itself. `base64` 0.22 is no longer in the binary.
 - Built with Rust 1.100.1 (was 1.99.1).
 
 ## [0.8.0] - 2026-11-14

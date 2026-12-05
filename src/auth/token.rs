@@ -1315,6 +1315,28 @@ mod tests {
         assert!(v.validate(&mint(&priv_pem, "kid1", c)).is_err());
     }
 
+    /// An `aud` that is neither a string nor an array of strings names no
+    /// audience; it must not pass just because it cannot be compared.
+    #[test]
+    fn rejects_audience_of_another_type() {
+        let (priv_pem, jwks) = test_es256_keypair("kid1");
+        let v = validator_with(jwks, ISS_A, "dovecot");
+        for aud in [
+            json!(1234),
+            json!(true),
+            json!({"dovecot": 1}),
+            json!([1234]),
+            json!(null),
+        ] {
+            let mut c = claims();
+            c["aud"] = aud.clone();
+            assert!(
+                v.validate(&mint(&priv_pem, "kid1", c)).is_err(),
+                "aud {aud}"
+            );
+        }
+    }
+
     #[test]
     fn rejects_token_without_issuer() {
         let (priv_pem, jwks) = test_es256_keypair("kid1");

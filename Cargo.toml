@@ -25,7 +25,7 @@ webpki = { package = "rustls-webpki", version = "0.103", default-features = fals
 # not constant-time (RUSTSEC-2023-0071, no upstream fix). Without the default
 # `use_pem`: the keys come from the JWKS components, so pem and simple_asn1
 # stay out of the binary; only the unit tests sign with a PEM key.
-jsonwebtoken = { version = "11", default-features = false, features = ["aws_lc_rs"] }
+jsonwebtoken = { version = "12", default-features = false, features = ["aws_lc_rs"] }
 serde = { version = "1", features = ["derive"] }
 toml = "1"
 # rustls-no-provider: reqwest uses the process-default provider main() installs.
@@ -59,7 +59,7 @@ tempfile = "3.27.0"
 # Paused clock for the relay's session limits (30 minutes and more).
 tokio = { version = "1", features = ["test-util"] }
 # The unit tests in src/auth/token.rs sign tokens with `EncodingKey::from_ec_pem`.
-jsonwebtoken = { version = "11", default-features = false, features = ["aws_lc_rs", "use_pem"] }
+jsonwebtoken = { version = "12", default-features = false, features = ["aws_lc_rs", "use_pem"] }
 
 # `fuzzing` is set by cargo-fuzz (fuzz/): it compiles `src/fuzz_api.rs`.
 [lints.rust]
