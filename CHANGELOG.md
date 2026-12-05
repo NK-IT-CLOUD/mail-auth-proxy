@@ -6,6 +6,8 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-05
+
 ### Changed
 - TLS key exchange: the lockfile pins rustls 0.23.48 (was 0.23.46), whose default order
   of groups is `X25519MLKEM768`, P-384, X25519, P-256 (was X25519, P-256, P-384,
@@ -713,7 +715,8 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 - Initial public release.
 
-[Unreleased]: https://github.com/NK-IT-CLOUD/mail-auth-proxy/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/NK-IT-CLOUD/mail-auth-proxy/compare/v0.8.1...HEAD
+[0.8.1]: https://github.com/NK-IT-CLOUD/mail-auth-proxy/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/NK-IT-CLOUD/mail-auth-proxy/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/NK-IT-CLOUD/mail-auth-proxy/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/NK-IT-CLOUD/mail-auth-proxy/compare/v0.5.1...v0.6.0
