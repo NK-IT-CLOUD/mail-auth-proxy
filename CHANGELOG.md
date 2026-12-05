@@ -18,6 +18,9 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   its own configuration, so no client could reach it.
 - The lockfile also moves to `toml` 1.2.3, `hyper` 1.13.0, `rustls-webpki` 0.103.17,
   `rustls-pki-types` 1.16.0 and `zeroize` 1.9.2.
+- SMTP submission listeners: the refused ALPN IDs follow the IANA registry as of
+  2026-12-04, which adds `ambesasql`; a client that offers it now gets
+  `no_application_protocol` like for the other registered IDs.
 - Built with Rust 1.100.1 (was 1.99.1).
 
 ## [0.8.0] - 2026-11-14
