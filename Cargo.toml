@@ -6,7 +6,6 @@ description = "Authentication proxy for IMAP, SMTP submission and ManageSieve: l
 rust-version = "1.88"
 license = "MIT"
 repository = "https://github.com/NK-IT-CLOUD/mail-auth-proxy"
-homepage = "https://github.com/NK-IT-CLOUD/mail-auth-proxy"
 readme = "README.md"
 keywords = ["imap", "smtp", "oauth2", "proxy", "xoauth2"]
 categories = ["email", "network-programming", "authentication"]
