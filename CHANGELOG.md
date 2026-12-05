@@ -6,6 +6,19 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+- TLS key exchange: the lockfile pins rustls 0.23.48 (was 0.23.46), whose default order
+  of groups is `X25519MLKEM768`, P-384, X25519, P-256 (was X25519, P-256, P-384,
+  `X25519MLKEM768`). On the listeners and on the connections to the backends and the
+  identity providers the hybrid post-quantum group is now used with every peer that
+  supports it. rustls 0.23.47 also closes another case of GHSA-2mjx-qc3c-rqvc, in TLS 1.3
+  early data, which the proxy never accepts.
+- The lockfile pins `url` 2.5.9 (RUSTSEC-2026-0592, was 2.5.8): `Url::origin()` could
+  overflow the stack on a deeply nested `blob:` URL. The proxy parses only the URLs of
+  its own configuration, so no client could reach it.
+- The lockfile also moves to `toml` 1.2.3, `hyper` 1.13.0, `rustls-webpki` 0.103.17,
+  `rustls-pki-types` 1.16.0 and `zeroize` 1.9.2.
+
 ## [0.8.0] - 2026-11-14
 
 ### Added
