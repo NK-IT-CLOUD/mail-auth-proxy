@@ -10,15 +10,15 @@ cd "$RUNNER_TEMP"
 get() { # url sha256
     "$fetch" "$1" "$2"
 }
-get https://github.com/goreleaser/nfpm/releases/download/v2.47.0/nfpm_2.47.0_Linux_x86_64.tar.gz \
-    0660ca602b2d2d2ae4781a06c692b3eeb9d437ffea05b831d76e41f4a3188783
-tar -xzf nfpm_2.47.0_Linux_x86_64.tar.gz -C "$bin" nfpm
-get https://github.com/rust-secure-code/cargo-auditable/releases/download/v0.7.6/cargo-auditable-x86_64-unknown-linux-musl.tar.xz \
-    42b66c852fbb9074a9ca356279a92eb753f48dde16017b8c82f48dcd05d6c856
+get https://github.com/goreleaser/nfpm/releases/download/v2.49.0/nfpm_2.49.0_Linux_x86_64.tar.gz \
+    2afaa5ffb5e3493402e31e7c67a5a1fb42133e3f66fc315ca0051934125561c7
+tar -xzf nfpm_2.49.0_Linux_x86_64.tar.gz -C "$bin" nfpm
+get https://github.com/rust-secure-code/cargo-auditable/releases/download/v0.7.8/cargo-auditable-x86_64-unknown-linux-musl.tar.xz \
+    6de0005fc0d414551da45d679bca258565d521ff8ee51c9da10ceed6b957a033
 tar -xJf cargo-auditable-x86_64-unknown-linux-musl.tar.xz -C "$bin" --strip-components=1 \
     cargo-auditable-x86_64-unknown-linux-musl/cargo-auditable
-get https://github.com/EmbarkStudios/cargo-about/releases/download/0.9.2/cargo-about-0.9.2-x86_64-unknown-linux-musl.tar.gz \
-    9099a59e820c38a68b9d65f300662a567d56562f9a10f6aa4c7e86c17c2566af
-tar -xzf cargo-about-0.9.2-x86_64-unknown-linux-musl.tar.gz -C "$bin" --strip-components=1 \
-    cargo-about-0.9.2-x86_64-unknown-linux-musl/cargo-about
+get https://github.com/EmbarkStudios/cargo-about/releases/download/0.9.3/cargo-about-0.9.3-x86_64-unknown-linux-musl.tar.gz \
+    3ad1e94ea1e63d69d1961f4fb15ccbbe9575d906111f96d2cb4dce6df48f71b4
+tar -xzf cargo-about-0.9.3-x86_64-unknown-linux-musl.tar.gz -C "$bin" --strip-components=1 \
+    cargo-about-0.9.3-x86_64-unknown-linux-musl/cargo-about
 echo "$bin" >> "$GITHUB_PATH"
